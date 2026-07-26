@@ -6,8 +6,6 @@ import com.ahmaddudayef.moviesmade.core.domain.usecase.MovieUseCase
 import com.ahmaddudayef.moviesmade.core.domain.usecase.TvShowUseCase
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.FlowPreview
-import kotlinx.coroutines.channels.BroadcastChannel
-import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.*
 
 @FlowPreview
@@ -17,10 +15,10 @@ class SearchViewModel(
     private val tvShowUseCase: TvShowUseCase
 ) : ViewModel() {
 
-    val queryMovieChanel = BroadcastChannel<String>(Channel.CONFLATED)
-    val queryTvShowChannel = BroadcastChannel<String>(Channel.CONFLATED)
+    val queryMovieChanel = MutableStateFlow("")
+    val queryTvShowChannel = MutableStateFlow("")
 
-    val searchMovieResult = queryMovieChanel.asFlow()
+    val searchMovieResult = queryMovieChanel
         .debounce(300)
         .distinctUntilChanged()
         .filter {
@@ -31,7 +29,7 @@ class SearchViewModel(
         }
         .asLiveData()
 
-    val searchTvShowResult = queryTvShowChannel.asFlow()
+    val searchTvShowResult = queryTvShowChannel
         .debounce(300)
         .distinctUntilChanged()
         .filter {

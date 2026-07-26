@@ -86,6 +86,12 @@ class TvShowRepository(
                         DataMapper.mapTvShowResponseToTvShowDomain(detailMovieResponse.data)
                     emit(Resource.Success(detailMovieMapper))
                 }
+                is ApiResponse.Empty -> {
+                    // Handle empty case, maybe emit error or success with null/empty state
+                    // For now, let's follow the pattern in searchTvShow if applicable, 
+                    // or just emit error if detail is expected.
+                    emit(Resource.Error("Empty Response"))
+                }
                 is ApiResponse.Error -> {
                     emit(Resource.Error(detailMovieResponse.errorMessage))
                 }

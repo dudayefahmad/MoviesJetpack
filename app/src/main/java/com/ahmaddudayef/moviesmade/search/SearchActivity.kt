@@ -11,7 +11,6 @@ import android.widget.AdapterView
 import android.widget.ArrayAdapter
 import android.widget.SearchView
 import androidx.appcompat.app.AppCompatActivity
-import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.ahmaddudayef.moviesmade.R
 import com.ahmaddudayef.moviesmade.core.data.Resource
@@ -188,17 +187,13 @@ class SearchActivity : AppCompatActivity() {
     }
 
     private fun searchMovie() {
-        lifecycleScope.launch {
-            setUpRecyclerView()
-            viewModel.queryMovieChanel.send(query)
-        }
+        setUpRecyclerView()
+        viewModel.queryMovieChanel.value = query
     }
 
     private fun searchTvShow() {
-        lifecycleScope.launch {
-            setUpRecyclerView()
-            viewModel.queryTvShowChannel.send(query)
-        }
+        setUpRecyclerView()
+        viewModel.queryTvShowChannel.value = query
     }
 
     private fun showError(errorMessage: String?) {

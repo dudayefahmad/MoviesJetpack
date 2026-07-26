@@ -78,6 +78,7 @@ class DetailActivity : AppCompatActivity() {
                     is Resource.Error -> {
                         movie.message?.let { binding.root.showSnackbar(it) }
                     }
+                    is Resource.Loading -> {}
                 }
             }
         }
@@ -94,6 +95,7 @@ class DetailActivity : AppCompatActivity() {
                     is Resource.Error -> {
                         tvShow.message?.let { binding.root.showSnackbar(it) }
                     }
+                    is Resource.Loading -> {}
                 }
             }
         }
