@@ -43,4 +43,7 @@ dependencies {
     implementation libs.material
     
     implementation libs.koin.android
+
+    testImplementation libs.junit
+    androidTestImplementation libs.androidx.junit
 }
