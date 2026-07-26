@@ -1,29 +1,22 @@
 plugins {
-    id 'com.android.library'
-    id 'org.jetbrains.kotlin.android'
-    id 'kotlin-kapt'
-    id 'kotlin-parcelize'
+    alias(libs.plugins.android.library)
+    alias(libs.plugins.kotlin.android)
+    alias(libs.plugins.kotlin.kapt)
+    alias(libs.plugins.kotlin.parcelize)
 }
 
-apply from: '../shared_dependencies.gradle'
-
 android {
-    compileSdk 31
-    buildToolsVersion "30.0.3"
+    namespace 'com.ahmaddudayef.moviesmade.core'
+    compileSdk 34
 
     defaultConfig {
         minSdk 21
-        targetSdk 31
-        versionCode 1
-        versionName "1.0"
-
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         consumerProguardFiles "consumer-rules.pro"
 
         buildConfigField("String", "BASE_URL", '"https://api.themoviedb.org/"')
         buildConfigField("String", "IMAGE_URL", '"https://image.tmdb.org/t/p/"')
         buildConfigField("String", "API_KEY", '"86712e6d224d66b889ef0f99f943cbec"')
-        vectorDrawables.useSupportLibrary = true
     }
 
     buildTypes {
@@ -33,91 +26,88 @@ android {
         }
     }
     compileOptions {
-        sourceCompatibility JavaVersion.VERSION_1_8
-        targetCompatibility JavaVersion.VERSION_1_8
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
     }
     kotlinOptions {
-        jvmTarget = '1.8'
-    }
-    lintOptions {
-        abortOnError false
+        jvmTarget = '17'
     }
     buildFeatures {
         viewBinding true
+        buildConfig true
     }
 }
 
 dependencies {
     //kotlin
-    implementation "org.jetbrains.kotlin:kotlin-stdlib-jdk8:$kotlin_version"
-    implementation "androidx.core:core-ktx:$coreVersion"
+    implementation libs.androidx.core.ktx
 
     //ui
-    implementation "androidx.appcompat:appcompat:$appCompatVersion"
-    implementation "androidx.constraintlayout:constraintlayout:$constraintLayoutVersion"
-    implementation "com.google.android.material:material:$materialVersion"
-    implementation "androidx.swiperefreshlayout:swiperefreshlayout:$swipeRefreshVersion"
-    implementation "androidx.viewpager2:viewpager2:$viewPager2Version"
-    implementation "androidx.preference:preference-ktx:$preferenceVersion"
-    implementation "androidx.datastore:datastore-preferences:$dataStoreVersion"
+    implementation libs.androidx.appcompat
+    implementation libs.androidx.constraintlayout
+    implementation libs.material
+    implementation libs.androidx.swiperefreshlayout
+    implementation libs.androidx.viewpager2
+    implementation libs.androidx.preference.ktx
+    implementation libs.androidx.datastore.preferences
 
     //glide
-    implementation "com.github.bumptech.glide:glide:$glideVersion"
+    implementation libs.glide
+    kapt libs.glide // Added this as glide usually needs kapt
 
     // arch component
-    api "androidx.lifecycle:lifecycle-livedata-ktx:$archLifecycleVersion"
-    implementation "androidx.lifecycle:lifecycle-viewmodel-ktx:$archLifecycleVersion"
-    implementation "androidx.lifecycle:lifecycle-runtime-ktx:$archLifecycleVersion"
-    implementation "androidx.lifecycle:lifecycle-extensions:$lifeCycleExtensionVersion"
+    api libs.androidx.lifecycle.livedata.ktx
+    implementation libs.androidx.lifecycle.viewmodel.ktx
+    implementation libs.androidx.lifecycle.runtime.ktx
+    implementation libs.androidx.lifecycle.extensions
 
-    implementation "androidx.room:room-runtime:$roomVersion"
-    implementation "androidx.room:room-ktx:$roomVersion"
-    kapt "androidx.room:room-compiler:$roomVersion"
+    implementation libs.androidx.room.runtime
+    implementation libs.androidx.room.ktx
+    kapt libs.androidx.room.compiler
 
     // retrofit
-    implementation "com.squareup.retrofit2:retrofit:$retrofitVersion"
-    implementation "com.squareup.retrofit2:converter-gson:$retrofitVersion"
-    implementation "com.squareup.okhttp3:logging-interceptor:$okHttpVersion"
+    implementation libs.retrofit
+    implementation libs.retrofit.converter.gson
+    implementation libs.okhttp.logging.interceptor
 
     // koin
-    implementation "io.insert-koin:koin-core:$koinVersion"
-    implementation "io.insert-koin:koin-android:$koinVersion"
+    implementation libs.koin.core
+    implementation libs.koin.android
 
     // coroutines
-    implementation "org.jetbrains.kotlinx:kotlinx-coroutines-core:$coroutinesVersion"
-    implementation "org.jetbrains.kotlinx:kotlinx-coroutines-android:$coroutinesVersion"
+    implementation libs.kotlinx.coroutines.core
+    implementation libs.kotlinx.coroutines.android
 
-    // sqlchiper
-    implementation "net.zetetic:android-database-sqlcipher:$sqlCipherVersion"
-    implementation "androidx.sqlite:sqlite-ktx:$sqlLiteVersion"
+    // sqlcipher
+    implementation libs.android.database.sqlcipher
+    implementation libs.androidx.sqlite.ktx
 
-    // test related dependencies need to be defined here
-    testImplementation "io.insert-koin:koin-test:$koinVersion"
-    testImplementation "io.insert-koin:koin-test-junit4:$koinVersion"
-    testImplementation "org.mockito:mockito-core:$mockitoCoreVersion"
-    testImplementation 'org.mockito:mockito-inline:4.1.0'
-    testImplementation "org.jetbrains.kotlinx:kotlinx-coroutines-test:$coroutineTestVersion"
-    testImplementation "androidx.arch.core:core-testing:$androidxCoreTestingVersion"
+    // test related dependencies
+    testImplementation libs.koin.test
+    testImplementation libs.koin.test.junit4
+    testImplementation libs.mockito.core
+    testImplementation libs.mockito.inline
+    testImplementation libs.kotlinx.coroutines.test
+    testImplementation libs.androidx.arch.core.testing
 
-    androidTestImplementation "androidx.test:core:$androidxTestVersion"
-    androidTestImplementation "androidx.test:runner:$androidxTestVersion"
-    androidTestImplementation "androidx.test:rules:$androidxTestVersion"
+    androidTestImplementation libs.androidx.test.core
+    androidTestImplementation libs.androidx.test.runner
+    androidTestImplementation libs.androidx.test.rules
 
-    testImplementation "junit:junit:$jUnitTestingVersion"
-    androidTestImplementation "androidx.test.ext:junit:1.1.3"
-    androidTestImplementation 'org.mockito:mockito-android:2.23.4'
-    androidTestImplementation 'com.squareup.okhttp3:mockwebserver:4.9.0'
+    testImplementation libs.junit
+    androidTestImplementation libs.androidx.junit
+    androidTestImplementation libs.mockito.android
+    androidTestImplementation libs.okhttp.mockwebserver
 
-
-    implementation "androidx.test.espresso:espresso-idling-resource:$espressoTestingVersion"
-    androidTestImplementation "androidx.test.espresso:espresso-core:$espressoTestingVersion"
-    androidTestImplementation "androidx.test.espresso:espresso-intents:$espressoTestingVersion"
-    androidTestImplementation "androidx.test.espresso:espresso-contrib:$espressoTestingVersion"
+    implementation libs.androidx.espresso.idling.resource
+    androidTestImplementation libs.androidx.espresso.core
+    androidTestImplementation libs.androidx.espresso.intents
+    androidTestImplementation libs.androidx.espresso.contrib
 
     // Testing Barista
-    androidTestImplementation('com.adevinta.android:barista:4.2.0') {
+    androidTestImplementation(libs.barista) {
         exclude group: 'org.jetbrains.kotlin'
     }
 
-    debugImplementation "com.squareup.leakcanary:leakcanary-android:$leakcanaryVersion"
+    debugImplementation libs.leakcanary.android
 }

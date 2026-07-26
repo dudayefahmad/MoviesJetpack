@@ -84,6 +84,11 @@ class MovieRepository(
                     val detailMovieMapper = DataMapper.mapMovieResponseToMovieDomain(detailMovieResponse.data)
                     emit(Resource.Success(detailMovieMapper))
                 }
+                is ApiResponse.Empty -> {
+                    // You might want to handle this differently depending on your requirements
+                    // For example, emitting an error or a specific empty state.
+                    emit(Resource.Error("Movie not found"))
+                }
                 is ApiResponse.Error -> {
                     emit(Resource.Error(detailMovieResponse.errorMessage))
                 }
