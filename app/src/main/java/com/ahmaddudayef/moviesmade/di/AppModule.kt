@@ -2,6 +2,8 @@ package com.ahmaddudayef.moviesmade.di
 
 import com.ahmaddudayef.moviesmade.core.domain.usecase.MovieInteractor
 import com.ahmaddudayef.moviesmade.core.domain.usecase.MovieUseCase
+import com.ahmaddudayef.moviesmade.core.domain.usecase.SettingInteractor
+import com.ahmaddudayef.moviesmade.core.domain.usecase.SettingUseCase
 import com.ahmaddudayef.moviesmade.core.domain.usecase.TvShowInteractor
 import com.ahmaddudayef.moviesmade.core.domain.usecase.TvShowUseCase
 import com.ahmaddudayef.moviesmade.detail.DetailViewModel
@@ -16,6 +18,7 @@ import org.koin.dsl.module
 val useCaseModule = module {
     factory<MovieUseCase> { MovieInteractor(get()) }
     factory<TvShowUseCase> { TvShowInteractor(get()) }
+    factory<SettingUseCase> { SettingInteractor(get()) }
 }
 
 val viewModelModule = module {
